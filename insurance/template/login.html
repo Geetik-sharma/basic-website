@@ -1,0 +1,46 @@
+{%extends 'basic.html'%}
+{% block title %}
+StuSure
+{%endblock%}
+{% block css%}
+<style>
+    .form-container {
+        max-width: 400px;
+        margin: 40px auto;
+        padding: 25px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .full-height {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+
+{%endblock%}
+{%block body%}
+<div class="full-height">
+    <div class="form-container">
+        <h2 class=" mb-4 text-center">Login</h2>
+        <form method="POST">
+            {%csrf_token%}
+            {%for fields in form%}
+            <div class="mb-3">
+                <label class="form-label">{{ fields.label }}</label>
+                {{fields}}
+                {% if field.errors %}
+                <div class="text-danger small">
+                    {{ field.errors|striptags }}
+                </div>
+                {% endif %}
+            </div>
+            {%endfor%}
+            <button type="submit" class=" btn btn-outline-primary">Create user</button>
+        </form>
+    </div>
+</div>
+{%endblock%}
