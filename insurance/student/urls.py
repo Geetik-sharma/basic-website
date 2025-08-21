@@ -32,4 +32,5 @@ urlpatterns = [
     path('contact',views.contact,name="contacts"),
     path('Tools_and_Calculators',views.tools,name="tools"),
     path('profile',views.profile,name='profile'),
+     path('signup',views.signup,name="signup"),
 ] 

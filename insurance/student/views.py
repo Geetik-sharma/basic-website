@@ -38,3 +38,23 @@ def tools(request):
     return render(request,'tools.html')
 def profile(request):
     return render(request,'profile.html')
+def signup(request):
+    if request.method=='POST':
+        #geting all the parameter of the singup
+        print("yes")
+        username=request.POST['username']
+        phone=request.POST['phone']
+        email=request.POST['email']
+        pass1=request.POST['pass1']
+        pass2=request.POST['pass2']
+        print(username,phone,email,pass1,pass2)
+        #check
+
+        #creating user
+        user=User.objects.create_user(username,email,pass1)
+        user.save()
+        return redirect("home")
+        
+
+    else:
+        return HttpResponse("404 Not-Found")
